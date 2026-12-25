@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Otium — make social media social again</title>
-<meta name="description" content="One quest a day. Get outside, do it with friends, post the proof. Sign up for the Berkeley beta.">
+<meta name="description" content="A social app for getting outside with your community. One quest a day at UC Berkeley, done for real and shared with friends.">
 
 <meta property="og:title" content="Otium">
 <meta property="og:description" content="Make social media social again.">
@@ -39,8 +39,10 @@
 
   /* Commits to one look on purpose — Berkeley Blue ground, cream type. */
   :root {
-    --blue:  #003262;
-    --cream: #F7F5F0;
+    --blue:     #003262;
+    --cream:    #F7F5F0;
+    --soft:     rgba(247, 245, 240, 0.8);
+    --hairline: rgba(247, 245, 240, 0.2);
   }
 
   * { box-sizing: border-box; }
@@ -50,72 +52,137 @@
     background: var(--blue);
     color: var(--cream);
     font-family: "Fanwood Text", Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
-    min-height: 100vh;
   }
+  main, footer { max-width: 40rem; margin: 0 auto; padding-inline: 1.25rem; }
+  a { color: inherit; text-underline-offset: 0.18em; }
 
-  main {
-    max-width: 42rem;
-    margin: 0 auto;
-    padding: clamp(3.5rem, 11vw, 7rem) 1.25rem clamp(3rem, 8vw, 5rem);
+  .hero {
+    min-height: min(82vh, 44rem);
+    min-height: min(82svh, 44rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
   }
-
+  .mark { width: 4.5rem; height: 4.5rem; margin-bottom: 1.6rem; }
   h1 {
     font-weight: 400;
-    font-size: clamp(3.2rem, 14vw, 5.5rem);
+    font-size: clamp(3.6rem, 16vw, 6rem);
     line-height: 1;
     letter-spacing: -0.02em;
-    margin: 0 0 0.35rem;
+    margin: 0 0 0.5rem;
   }
-  p {
-    font-style: italic;
-    font-size: clamp(1.1rem, 4vw, 1.45rem);
-    opacity: 0.78;
-    margin: 0 0 clamp(2.5rem, 7vw, 3.5rem);
-  }
+  .tagline { font-style: italic; font-size: clamp(1.3rem, 5vw, 1.7rem); margin: 0; }
+  .status { color: var(--soft); margin: 1.6rem 0 0; text-wrap: balance; }
 
-  .form-shell {
-    border-radius: 16px;
-    overflow: hidden;
-    background: #FFFFFF;
-    box-shadow: 0 18px 48px -24px rgba(0, 0, 0, 0.55);
-  }
-  /* Google Forms is cross-origin, so it can't report its own height — these are
-     measured. Narrow viewports need MORE height, not less: the fields wrap and the
-     form grows taller as the frame gets narrower. */
-  iframe {
-    display: block;
-    width: 100%;
-    height: 1400px;   /* phones — fields stacked, labels wrapping */
-    border: 0;
-  }
-  @media (min-width: 560px) {
-    iframe { height: 1120px; }   /* desktop — the form sets its full width */
-  }
+  section { border-top: 1px solid var(--hairline); padding-block: clamp(2.5rem, 8vw, 4rem); }
+  h2 { font-weight: 400; font-size: clamp(1.9rem, 7vw, 2.5rem); line-height: 1.15; margin: 0 0 1rem; text-wrap: balance; }
+  p { margin: 0 0 1rem; color: var(--soft); }
+  section > :last-child { margin-bottom: 0; }
 
-  @media (prefers-reduced-motion: no-preference) {
-    h1, p, .form-shell { animation: rise 0.6s ease both; }
-    p { animation-delay: 0.07s; }
-    .form-shell { animation-delay: 0.14s; }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(12px); }
-      to   { opacity: 1; transform: none; }
-    }
+  dl { margin: 0; }
+  dt { font-size: 1.4rem; }
+  dd { margin: 0 0 1.4rem; color: var(--soft); }
+  dd:last-child { margin-bottom: 0; }
+
+  .quests { list-style: none; padding: 0; margin: 0; font-style: italic; font-size: 1.4rem; }
+  .quests li { padding-block: 0.55rem; }
+
+  footer {
+    border-top: 1px solid var(--hairline);
+    padding-block: 2rem 3rem;
+    color: var(--soft);
+    font-size: 1.05rem;
   }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Otium</h1>
-  <p>Make social media social again.</p>
+  <header class="hero">
+    <svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="13"/></svg>
+    <h1>Otium</h1>
+    <p class="tagline">Make social media social again.</p>
+    <p class="status">Coming soon to the App Store, starting at UC Berkeley.</p>
+  </header>
 
-  <div class="form-shell">
-    <iframe
-      src="https://docs.google.com/forms/d/e/1FAIpQLSf5-WRIJY-rfWteW4Wj7hg0t9A5lRNY0Xf91tk_vHxww5x2fA/viewform?embedded=true"
-      title="Otium beta signup"
-      loading="lazy"></iframe>
-  </div>
+  <section>
+    <h2>Get outside with the people around you</h2>
+    <p>
+      Social media lost the social part. It became something you watch, alone, for longer
+      than you meant to.
+    </p>
+    <p>
+      Otium is a social app for getting out and spending time with your community. It gives
+      you a reason to leave your room every day, and a few friends to do it with.
+    </p>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <dl>
+      <dt>Get today's quest</dt>
+      <dd>Everyone at Berkeley gets the same small adventure each day. Can't get out? There are easier ones for days like that.</dd>
+      <dt>Go and do it</dt>
+      <dd>Invite a friend to come along, or go on your own.</dd>
+      <dt>Share it with friends</dt>
+      <dd>Take a photo with your front and rear cameras while you're there. Your friends can see it, like it and comment, and you see what they got up to.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>The kind of thing we mean</h2>
+    <ul class="quests">
+      <li>Climb the Campanile.</li>
+      <li>Sit on Memorial Glade for fifteen minutes.</li>
+      <li>Take a friend to your favorite viewpoint on campus.</li>
+      <li>Try a café you've never been to.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Only your friends see your posts</h2>
+    <p>
+      There are no public posts and no ads. Someone has to accept a friend request before
+      either of you can see what the other shares.
+    </p>
+    <p>
+      When a quest happens at a particular place, your phone checks whether you're there and
+      keeps only a yes or no. Your location never leaves your phone. You can delete your
+      account in the app whenever you like. The details are in our
+      <a href="/privacy">privacy policy</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Who it's for</h2>
+    <p>
+      Otium is for UC Berkeley students aged 18 and over. You sign in with your
+      @berkeley.edu email.
+    </p>
+    <p>
+      We ran a beta with Berkeley students in fall 2026. If you were part of it, thank you.
+      Your account and posts will be there when we launch.
+    </p>
+  </section>
+
+  <section>
+    <h2>Get in touch</h2>
+    <p>
+      Questions, press, or a quest we should run? Write to
+      <a href="mailto:theotiumapp@gmail.com">theotiumapp@gmail.com</a>.
+    </p>
+  </section>
 </main>
+<footer>
+  <nav aria-label="Policies">
+    <a href="/terms">Terms of Use</a>
+    <a href="/privacy">Privacy Policy</a>
+  </nav>
+</footer>
 </body>
 </html>
