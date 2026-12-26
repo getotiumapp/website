@@ -60,8 +60,7 @@
   a { color: inherit; text-underline-offset: 0.18em; }
 
   .hero {
-    min-height: min(82vh, 44rem);
-    min-height: min(82svh, 44rem);
+    padding-block: clamp(3.5rem, 10vw, 5.5rem) clamp(2.5rem, 7vw, 3.5rem);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -79,18 +78,18 @@
   .tagline { font-style: italic; font-size: clamp(1.3rem, 5vw, 1.7rem); margin: 0; }
   .status { color: var(--soft); margin: 1.6rem 0 0; text-wrap: balance; }
 
-  section { border-top: 1px solid var(--hairline); padding-block: clamp(2.5rem, 8vw, 4rem); }
-  h2 { font-weight: 400; font-size: clamp(1.9rem, 7vw, 2.5rem); line-height: 1.15; margin: 0 0 1rem; text-wrap: balance; }
+  section { border-top: 1px solid var(--hairline); padding-block: clamp(1.8rem, 5vw, 2.5rem); }
+  h2 { font-weight: 400; font-size: clamp(1.9rem, 7vw, 2.5rem); line-height: 1.15; margin: 0 0 0.7rem; text-wrap: balance; }
   p { margin: 0 0 1rem; color: var(--soft); }
   section > :last-child { margin-bottom: 0; }
 
   dl { margin: 0; }
   dt { font-size: 1.4rem; }
-  dd { margin: 0 0 1.4rem; color: var(--soft); }
+  dd { margin: 0 0 1rem; color: var(--soft); }
   dd:last-child { margin-bottom: 0; }
 
   .quests { list-style: none; padding: 0; margin: 0; font-style: italic; font-size: 1.4rem; }
-  .quests li { padding-block: 0.55rem; }
+  .quests li { padding-block: 0.3rem; }
 
   footer {
     border-top: 1px solid var(--hairline);
@@ -99,6 +98,7 @@
     font-size: 1.05rem;
   }
   footer nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+  .company { margin: 1rem 0 0; }
 </style>
 </head>
 <body>
@@ -111,14 +111,10 @@
   </header>
 
   <section>
-    <h2>Get outside with the people around you</h2>
+    <h2>Get outside with your friends</h2>
     <p>
-      Social media lost the social part. It became something you watch, alone, for longer
-      than you meant to.
-    </p>
-    <p>
-      Otium is a social app for getting out and spending time with your community. It gives
-      you a reason to leave your room every day, and a few friends to do it with.
+      Otium is a social app for getting out and spending time with your community, instead
+      of scrolling alone.
     </p>
   </section>
 
@@ -126,63 +122,44 @@
     <h2>How it works</h2>
     <dl>
       <dt>Get today's quest</dt>
-      <dd>Everyone at Berkeley gets the same small adventure each day. Can't get out? There are easier ones for days like that.</dd>
+      <dd>Everyone at Berkeley gets the same one each day.</dd>
       <dt>Go and do it</dt>
-      <dd>Invite a friend to come along, or go on your own.</dd>
-      <dt>Share it with friends</dt>
-      <dd>Take a photo with your front and rear cameras while you're there. Your friends can see it, like it and comment, and you see what they got up to.</dd>
+      <dd>Invite a friend, or go on your own.</dd>
+      <dt>Share it</dt>
+      <dd>Post a front and rear photo for your friends to see.</dd>
     </dl>
   </section>
 
   <section>
-    <h2>The kind of thing we mean</h2>
+    <h2>Example quests</h2>
     <ul class="quests">
-      <li>Climb the Campanile.</li>
-      <li>Sit on Memorial Glade for fifteen minutes.</li>
-      <li>Take a friend to your favorite viewpoint on campus.</li>
-      <li>Try a café you've never been to.</li>
+      <li>Climb the Campanile</li>
+      <li>Sit on Memorial Glade for fifteen minutes</li>
+      <li>Take a friend to your favorite viewpoint</li>
+      <li>Try a café you've never been to</li>
     </ul>
   </section>
 
   <section>
-    <h2>Only your friends see your posts</h2>
+    <h2>Private by default</h2>
     <p>
-      There are no public posts and no ads. Someone has to accept a friend request before
-      either of you can see what the other shares.
-    </p>
-    <p>
-      When a quest happens at a particular place, your phone checks whether you're there and
-      keeps only a yes or no. Your location never leaves your phone. You can delete your
-      account in the app whenever you like. The details are in our
-      <a href="/privacy">privacy policy</a>.
+      Only friends you've accepted see your posts. No ads, and your location never leaves
+      your phone.
     </p>
   </section>
 
   <section>
     <h2>Who it's for</h2>
-    <p>
-      Otium is for UC Berkeley students aged 18 and over. You sign in with your
-      @berkeley.edu email.
-    </p>
-    <p>
-      We ran a beta with Berkeley students in fall 2026. If you were part of it, thank you.
-      Your account and posts will be there when we launch.
-    </p>
-  </section>
-
-  <section>
-    <h2>Get in touch</h2>
-    <p>
-      Questions, press, or a quest we should run? Write to
-      <a href="mailto:theotiumapp@gmail.com">theotiumapp@gmail.com</a>.
-    </p>
+    <p>UC Berkeley students aged 18 and over, with a @berkeley.edu email.</p>
   </section>
 </main>
 <footer>
-  <nav aria-label="Policies">
+  <nav aria-label="Contact and policies">
+    <a href="mailto:theotiumapp@gmail.com">Contact</a>
     <a href="/terms">Terms of Use</a>
     <a href="/privacy">Privacy Policy</a>
   </nav>
+  <p class="company">© 2026 Otium Social Inc.</p>
 </footer>
 </body>
 </html>
